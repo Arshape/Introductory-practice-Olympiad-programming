@@ -3,7 +3,6 @@ using namespace std;
  
 #define all(x) x.begin(), x.end()
 using ll = long long;
-const ll INF = 1e18;
  
 int main() {
     ios::sync_with_stdio(0);
@@ -23,8 +22,6 @@ int main() {
         i++;
         d++;
     }
-    
     cout << ans << "\n";
-    
     return 0;
 }
