@@ -1,0 +1,30 @@
+#include <bits/stdc++.h>
+using namespace std;
+ 
+#define all(x) x.begin(), x.end()
+using ll = long long;
+const ll INF = 1e18;
+ 
+int main() {
+    ios::sync_with_stdio(0);
+    cin.tie(0);
+ 
+    ll n, k;
+    cin >> n >> k;
+    
+    ll ans = 0;
+    ll d = 0;
+    ll i = 1;
+    while (k > 0){
+        ll sector = 4 * (n + d);
+        ll take = min(k, sector);
+        ans += i * take;
+        k -= take;
+        i++;
+        d++;
+    }
+    
+    cout << ans << "\n";
+    
+    return 0;
+}
