@@ -1,0 +1,30 @@
+#include <bits/stdc++.h>
+using namespace std;
+ 
+#define all(x) x.begin(), x.end()
+using ll = long long;
+const ll INF = 1e18;
+ 
+int main() {
+    ios::sync_with_stdio(0);
+    cin.tie(0);
+ 
+    int N;
+    cin >> N;
+    
+    vector<ll> dp(N + 1, INF);
+    dp[1] = 0;
+    
+    for (int i = 2; i <= N; i++) {
+        dp[i] = min(dp[i], dp[i - 1] + i);
+        if (i % 2 == 0) {
+            dp[i] = min(dp[i], dp[i / 2] + i);
+        }
+        if (i % 3 == 0) {
+            dp[i] = min(dp[i], dp[i / 3] + i);
+        }
+    }
+    cout << dp[N] << "\n";
+    
+    return 0;
+}
